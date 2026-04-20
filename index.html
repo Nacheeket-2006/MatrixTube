@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MatrixTube - Enter the Digital Reality</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <canvas id="matrixRain" class="matrix-rain"></canvas>
+
+    <header class="header">
+        <div class="header-left">
+            <button class="menu-toggle" id="menuToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <div class="logo">
+                <span class="logo-text">MatrixTube</span>
+                <span class="logo-glitch">MatrixTube</span>
+            </div>
+        </div>
+        
+        <div class="header-center">
+            <div class="search-container">
+                <input type="text" class="search-input" placeholder="Search the matrix..." id="searchInput">
+                <button class="search-btn" id="searchBtn">
+                    <span>🔍</span>
+                </button>
+            </div>
+        </div>
+        
+        <div class="header-right">
+            <button class="header-btn upload-btn">
+                <span>+</span>
+            </button>
+            <button class="header-btn notifications-btn">
+                <span>🔔</span>
+            </button>
+            <div class="user-avatar">
+                <span>👤</span>
+            </div>
+        </div>
+    </header>
+
+    <div class="main-container">
+        <!-- Sidebar -->
+        <nav class="sidebar" id="sidebar">
+            <div class="sidebar-section">
+                <div class="sidebar-item active" data-section="home">
+                    <span class="sidebar-icon">🏠</span>
+                    <span class="sidebar-text">Home</span>
+                </div>
+                <div class="sidebar-item" data-section="trending">
+                    <span class="sidebar-icon">📈</span>
+                    <span class="sidebar-text">Trending</span>
+                </div>
+                <div class="sidebar-item" data-section="subscriptions">
+                    <span class="sidebar-icon">📺</span>
+                    <span class="sidebar-text">Subscriptions</span>
+                </div>
+            </div>
+            
+            <div class="sidebar-divider"></div>
+            
+            <div class="sidebar-section">
+                <div class="sidebar-item" data-section="library">
+                    <span class="sidebar-icon">📚</span>
+                    <span class="sidebar-text">Library</span>
+                </div>
+                <div class="sidebar-item" data-section="history">
+                    <span class="sidebar-icon">🕐</span>
+                    <span class="sidebar-text">History</span>
+                </div>
+                <div class="sidebar-item" data-section="watch-later">
+                    <span class="sidebar-icon">⏰</span>
+                    <span class="sidebar-text">Watch Later</span>
+                </div>
+                <div class="sidebar-item" data-section="liked">
+                    <span class="sidebar-icon">👍</span>
+                    <span class="sidebar-text">Liked Videos</span>
+                </div>
+            </div>
+            
+            <div class="sidebar-divider"></div>
+            
+            <div class="sidebar-section">
+                <div class="sidebar-item" data-section="settings">
+                    <span class="sidebar-icon">⚙️</span>
+                    <span class="sidebar-text">Settings</span>
+                </div>
+            </div>
+        </nav>
+
+        <main class="main-content" id="mainContent">
+            <!-- Home Page -->
+            <div class="content-section active" id="home-section">
+                <div class="featured-banner">
+                    <div class="banner-content">
+                        <h1 class="banner-title">Welcome to the Matrix</h1>
+                        <p class="banner-subtitle">Did you crack it?!</p>
+                    </div>
+                </div>
+                
+                <div class="content-header">
+                    <h2 class="section-title">Recommended for You</h2>
+                </div>
+                
+                <div class="video-grid" id="videoGrid">
+                    
+                </div>
+            </div>
+
+
+            <div class="content-section" id="video-section">
+                <div class="video-player-container">
+                    <div class="video-player">
+                        <div class="video-placeholder">
+                            <span class="play-icon">▶</span>
+                            <div class="video-controls">
+                                <div class="control-bar">
+                                    <button class="control-btn play-pause">⏯</button>
+                                    <div class="progress-bar">
+                                        <div class="progress-fill"></div>
+                                    </div>
+                                    <span class="time-display">0:00 / 0:00</span>
+                                    <button class="control-btn volume">🔊</button>
+                                    <button class="control-btn fullscreen">⛶</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="video-info">
+                        <h1 class="video-title" id="currentVideoTitle">Select a video to start watching</h1>
+                        <div class="video-stats">
+                            <span class="view-count" id="currentVideoViews">0 views</span>
+                            <span class="upload-date" id="currentVideoDate">Today</span>
+                        </div>
+                        
+                        <div class="video-actions">
+                            <button class="action-btn like-btn">
+                                <span>👍</span>
+                                <span class="btn-text">Like</span>
+                            </button>
+                            <button class="action-btn dislike-btn">
+                                <span>👎</span>
+                                <span class="btn-text">Dislike</span>
+                            </button>
+                            <button class="action-btn share-btn">
+                                <span>📤</span>
+                                <span class="btn-text">Share</span>
+                            </button>
+                        </div>
+                        
+                        <div class="channel-info">
+                            <div class="channel-avatar" id="currentChannelAvatar">?</div>
+                            <div class="channel-details">
+                                <h3 class="channel-name" id="currentChannelName">Channel Name</h3>
+                                <p class="channel-subs">1.2M subscribers</p>
+                            </div>
+                            <button class="subscribe-btn">SUBSCRIBE</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="suggested-videos">
+                    <h3 class="suggested-title">Up Next</h3>
+                    <div class="suggested-list" id="suggestedList">
+                        
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div class="loading-screen" id="loadingScreen">
+        <div class="matrix-loader">
+            <div class="loader-text">LOADING...</div>
+            <div class="loader-dots">
+                <span>.</span>
+                <span>.</span>
+                <span>.</span>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
